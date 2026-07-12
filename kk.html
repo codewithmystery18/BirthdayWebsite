@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sweetu! 💜</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --deep-purple: #2D1B69;
+            --royal-purple: #5B2EFF;
+            --lavender: #B388FF;
+            --gold: #FFD700;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background: var(--deep-purple);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Custom Cursor --- */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            background: var(--lavender);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 15px var(--lavender), 0 0 30px var(--royal-purple);
+            transition: transform 0.1s;
+        }
+
+        /* --- Animated Aurora Background --- */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #2D1B69, #1a0b3d, #937de4, #2D1B69);
+            background-size: 400% 400%;
+            z-index: -2;
+            animation: aurora 15s ease infinite;
+        }
+
+        @keyframes aurora {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Intro Section --- */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--deep-purple);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .gift-box {
+            font-size: 80px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .btn-open {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: var(--gold);
+            color: var(--deep-purple);
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--gold);
+            transition: 0.3s;
+        }
+
+        /* --- Hero Section --- */
+        section { min-height: 100vh; padding: 80px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 10vw, 6rem);
+            text-align: center;
+            text-shadow: 3px 3px 0px var(--royal-purple), 6px 6px 0px rgba(0,0,0,0.2);
+            color: var(--white);
+            z-index: 10;
+        }
+
+        .sister-name {
+            color: var(--gold);
+            font-size: 1.2em;
+            display: block;
+        }
+
+        /* --- Elements: Balloons & Butterflies --- */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- Cake Section --- */
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background: #f3e5f5;
+            border-radius: 20px 20px 0 0;
+            margin-top: 50px;
+            box-shadow: inset 0 -10px 0 #e1bee7;
+        }
+
+        .cake-container::before {
+            content: ''; position: absolute; top: -40px; left: 50%;
+            transform: translateX(-50%); width: 10px; height: 40px;
+            background: #ff9800; border-radius: 5px;
+        }
+
+        .flame {
+            width: 20px; height: 30px; background: orange;
+            position: absolute; top: -70px; left: 50%;
+            transform: translateX(-50%); border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 20px orange;
+            animation: flicker 0.1s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes flicker {
+            from { transform: translateX(-50%) scale(1); }
+            to { transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* --- Letter Section (Glassmorphism) --- */
+        .letter-card {
+            background: rgba(178, 53, 53, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(155, 57, 44, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* --- Gallery --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1000px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 10px;
+            padding-bottom: 30px;
+            transform: rotate(var(--r));
+            transition: 0.3s;
+            border: 1px solid #ddd;
+        }
+
+        .photo-frame img { width: 100%; height: 200px; object-fit: cover; }
+        .photo-frame:hover { transform: scale(1.1) rotate(0deg); z-index: 100; }
+
+        /* --- Music Controller --- */
+        .music-ctrl {
+            position: fixed; bottom: 20px; right: 20px;
+            z-index: 2000; background: var(--gold);
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 20px;
+        }
+
+        .hidden { display: none !important; }
+
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div class="aurora-bg"></div>
+
+    <!-- Intro Screen -->
+    <div id="intro-overlay">
+        <div class="gift-box" id="gift">🎁</div>
+        <h2 id="typewriter" style="height: 50px; margin: 20px;"></h2>
+        <button class="btn-open" onclick="startExperience()">Open Your Surprise 🎁</button>
+    </div>
+
+    <audio id="mainMusic" src="love.song.mpeg" loop></audio>
+
+    <div class="music-ctrl" onclick="toggleMusic()">🎵</div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="hidden">
+        
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1 class="hero-title">Happy Birthday <br><span class="sister-name">Dearest Sister ✨</span></h1>
+            <p style="margin-top: 20px; font-size: 1.2rem;">You're the brightest star in my sky! 🌌</p>
+        </section>
+
+        <!-- Cake Section -->
+        <section id="cake-sec">
+            <h2 style="margin-bottom: 20px; color: var(--gold);">Make a Wish & Blow the Candle!</h2>
+            <div class="cake-container">
+                <div class="flame" id="candle-flame" onclick="blowCandle()"></div>
+            </div>
+        </section>
+
+        <!-- Letter Section -->
+        <section id="letter">
+            <div class="letter-card">
+                <h2 style="font-style: 'Dancing Script'; font-size: 2.5rem; color: var(--gold);">To My Amazing Sister</h2>
+                <p id="birthday-letter">
+                    Growing up with you has been the greatest adventure of my life. 
+                    You aren't just my sister; you are my best friend, my confidant, 
+                    and my biggest inspiration. May this year bring you as much 
+                    joy as you bring to everyone around you. 💜
+                </p>
+            </div><BR> <BR>
+            <div class="letter-card">
+                <p>Aadya , i try my best to forget you ,to ignore you . baa english mai vo feel nhi . aadya yrr main itna kosis karta ki tumko na dheku but yrr tumne itna strong bond bana liya hai mere dil 💕💕ke sath ki mujhe lagta hai ki meri aakh hi nhi mura main hi tumare control mai hu . yak baat batu mera sabke satha acha bond tha shahama ,ruchi. divya sabke sath lakin mujhe dard keval tumare jane pai huya main confuse hu . main itna baat du main keval iss liye nhi baat kar raha kyuki tumko problem na ho like papa ki bat mano but itna yaad rako ki mai khi bhi rahu i am always with you mai abhi shayad ye last conversation ho class 10 ka fir 11 mai praxis mai padhu ya na padhu i don't know it's god plan but i am always in touch with you .</p>
+            </div>
+            
+        </section>
+ <section id="memories">
+        <!-- Memories Section -->
+        <h2 style="margin-bottom: 40px; color: var(--gold);">Our Beautiful Memories</h2>
+        <div class="gallery">
+            <!-- Replace with your sister's images -->
+            <div class="photo-frame" style="--r: -5deg;"><img src="https://via.placeholder.com/300x400?text=Memory+1" alt="Sister"></div>
+            
+            <div class="photo-frame" style="--r: 3deg;"><img src="https://via.placeholder.com/300x400?text=Memory+2" alt="Sister"></div>
+            <div class="photo-frame" style="--r: -2deg;"><img src="https://via.placeholder.com/300x400?text=Memory+3" alt="Sister"></div>
+            <div class="photo-frame" style="--r: 5deg;"><img src="https://via.placeholder.com/300x400?text=Memory+4" alt="Sister"></div>
+            </div>
+      
+    </section>
+    
+    <section id="pictures">
+        <h1 style="margin-bottom: 40px; color: rgb(19, 194, 218);">YOUR FAV
+        </h1>
+        <div class="gallery">
+            <!-- Replace with your sister's images -->
+            <div class="photo-frame" style="--r: -5deg;"><img src="bmw.m5.jpg" alt="Sister"></div>
+          <div>
+            <h2 style="color: goldenrod;">TUMARE AAKH AUR IISKI AAKH MAI BASS 19-20 KA FAARK HAI BUT DONO HI KAATIL HAI 🤣😊</h2>
+          </div>  
+ </div>
+    
+    <section id="pictures">
+        <h2 style="margin-bottom: 20px; "></h2>
+           <div class="letter-card" >
+           
+               <p> I MAKE PROMISE WITH YOU THAT YOU ARE MY LOVELY SISTER AND I'M ALWAYS WITH YOU IN EVERY SITUATION</p> <BR> <br> <span>
+               <H3> Mai bass itna janta hu meri aadya kbhi rooyegi nhi aur tumko kbhi asea na lage ki tum akeli ho mai vella disguised aapke ke sath hamesha hu </H3>
+               </span>
+           </div>    
+        </section>
+        
+        <section id="ending">
+            
+            <h2 class="hero-title" style="font-size: 3rem;">Forever Your No. 1 Fan! 💖</h2>
+            
+            <p style="margin-top: 20px;">Made with ❤️ by Your POLAR BEAR 🐻‍❄️🐻‍❄️🐻‍❄️</p>
+        </section>
+
+    </main>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Typewriter Effect for Intro
+        const text = "A special surprise for the best sister...";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        window.onload = typeWriter;
+
+        // Start Website
+        function startExperience() {
+            document.getElementById('intro-overlay').style.display = 'none';
+            document.getElementById('main-content').classList.remove('hidden');
+            document.getElementById('mainMusic').play();
+           
+            
+            
+            // Trigger initial confetti
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#5B2EFF', '#B388FF', '#FFD700']
+            });
+
+            spawnFloatingElements();
+        }
+
+        // Music Toggle
+        function toggleMusic() {
+            const music = document.getElementById('mainMusic');
+            music.paused ? music.play() : music.pause();
+        }
+
+        // Cake Blowing Logic
+        function blowCandle() {
+            const flame = document.getElementById('candle-flame');
+            flame.style.display = 'none';
+            
+            // Massive Firework Explosion
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        // Floating Butterflies, Hearts, Balloons
+        function spawnFloatingElements() {
+            const symbols = ['🦋', '💖', '🎈', '🌸', '✨', '🐻‍❄️', '🐻‍❄️', '😘'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'floating-element';
+                el.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = '100vh';
+                el.style.fontSize = Math.random() * 20 + 20 + 'px';
+                document.body.appendChild(el);
+
+                gsap.to(el, {
+                    y: -1200,
+                    x: (Math.random() - 0.5) * 200,
+                    rotation: Math.random() * 360,
+                    duration: Math.random() * 5 + 5,
+                    ease: "power1.out",
+                    onComplete: () => el.remove()
+                });
+            }, 400);
+        }
+
+        // Parallax stars
+        for (let s = 0; s < 150; s++) {
+            let star = document.createElement('div');
+            star.style.position = 'fixed';
+            star.style.width = '2px';
+            star.style.height = '2px';
+            star.style.background = 'white';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.opacity = Math.random();
+            star.style.zIndex = '-1';
+            document.body.appendChild(star);
+        }
+    </script>
+</body>
+</html>
